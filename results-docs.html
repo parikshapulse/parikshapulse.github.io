@@ -63,6 +63,7 @@
     <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-5 no-print">
       <button onclick="filterRD('All')" class="rd-btn px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-gradient-to-r from-violet-600 to-cyan-500 text-white">All Sections</button>
       <button onclick="filterRD('Trending Jobs')" class="rd-btn px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap glass text-slate-300">Trending Jobs</button>
+      <button onclick="filterRD('High Court')" class="rd-btn px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap glass text-amber-300 border border-amber-500/40">⚖️ High Court &amp; Judiciary</button>
       <button onclick="filterRD('Results')" class="rd-btn px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap glass text-slate-300">Results</button>
       <button onclick="filterRD('Admit Cards')" class="rd-btn px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap glass text-slate-300">Admit Cards</button>
       <button onclick="filterRD('Answer Key')" class="rd-btn px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap glass text-slate-300">Answer Keys</button>
@@ -80,6 +81,12 @@
 
   <script>
     const RD_DATA = [
+      // High Court & Judiciary Official Portals (Verified 29 Dec 2026)
+      { cat: 'High Court', title: 'Allahabad High Court & Lucknow Bench — Official Portal & Notices', note: 'UPHJS, Private Secretary, RO/ARO, Draft AI Regulations 2026 & Roll of Advocates notices.', url: 'https://allahabadhighcourt.in/', badge: 'HIGH COURT' },
+      { cat: 'High Court', title: 'Allahabad High Court — Case Status (CCMS Portal)', note: 'Official online Case Status, Cause List & Court tracking portal.', url: 'https://www.allahabadhighcourt.in/apps/status_ccms/', badge: 'OFFICIAL PORTAL' },
+      { cat: 'High Court', title: 'Delhi High Court — Job Openings (JJA/Restorer, SPA, Court Attendant)', note: 'PwBD Stage-III Typing Test of Junior Judicial Assistant / Restorer 2026 on 5 Jan 2027 & SPA notices.', url: 'https://delhihighcourt.nic.in/web/job-openings', badge: 'LIVE HIRING' },
+      { cat: 'High Court', title: 'Delhi High Court — Official Website & Recruitment Hub', note: 'Official Delhi HC notifications, admit cards & judiciary announcements.', url: 'https://delhihighcourt.nic.in/web/', badge: 'HIGH COURT' },
+      { cat: 'High Court', title: 'High Court RO/ARO & Clerk — Free 50-Q Full-Length Mock Test', note: 'No Negative Marking pattern (+1 / 0) with live timer, palette & instant answer key.', url: 'https://parikshapulse.github.io/mock-papers.html', badge: 'FREE MOCK' },
       // Official Citizen & Student Document Portals (100% Verified URLs)
       { cat: 'Documents', title: 'UP Scholarship 2026–27 (Apply & Status)', note: 'Pre-Matric (9–10), Post-Matric (11–12) & Dashmottar portal.', url: 'https://scholarship.up.gov.in/', badge: 'OFFICIAL PORTAL' },
       { cat: 'Documents', title: 'NSP One-Time Registration (OTR)', note: 'Central scholarship portal OTR registration & guidelines.', url: 'https://scholarships.gov.in/otrapplication/', badge: 'OFFICIAL PORTAL' },
