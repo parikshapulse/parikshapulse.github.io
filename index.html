@@ -18,6 +18,11 @@
   <meta name="author" content="ParikshaPulse" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="theme-color" content="#060913" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ParikshaPulse" />
   <link rel="canonical" href="https://parikshapulse.github.io/" />
   <link rel="icon" type="image/png" sizes="512x512" href="https://parikshapulse.github.io/favicon.png" />
   <link rel="apple-touch-icon" href="https://parikshapulse.github.io/favicon.png" />
@@ -121,6 +126,7 @@
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: contain;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
     .dark body {
@@ -320,6 +326,10 @@
               <button data-jump="quiz" class="jump-btn px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition">
                 <i data-lucide="wrench" class="w-4 h-4"></i>
                 KB Resizer & Quiz
+              </button>
+              <button id="pwaInstallBtn" type="button" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg shadow-emerald-500/25 flex items-center gap-1.5 transition">
+                <i data-lucide="download" class="w-4 h-4"></i>
+                <span>Install App</span>
               </button>
             </div>
           </div>
@@ -2382,6 +2392,79 @@
     });
   </script>
   <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async defer></script>
+
+  <script>
+    // ==================== PWA INSTALL, OFFLINE SW & GA4 MONITORING ====================
+    (function () {
+      let deferredInstallPrompt = null;
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches
+        || window.navigator.standalone === true
+        || window.location.search.includes('source=pwa');
+
+      function trackEvent(name, params) {
+        try {
+          if (typeof window.gtag === 'function') {
+            window.gtag('event', name, params || {});
+          }
+        } catch (e) {}
+      }
+
+      // 1. Track when opened directly from Home Screen App icon
+      if (isStandalone) {
+        trackEvent('app_opened_standalone', { app_name: 'ParikshaPulse PRO' });
+      }
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+      });
+
+      window.addEventListener('appinstalled', () => {
+        deferredInstallPrompt = null;
+        trackEvent('pwa_installed', { app_name: 'ParikshaPulse PRO' });
+        const btn = document.getElementById('pwaInstallBtn');
+        if (btn) btn.classList.add('hidden');
+        if (typeof showToast === 'function') showToast('ParikshaPulse App install ho gaya! Home screen check karo.');
+      });
+
+      document.addEventListener('DOMContentLoaded', () => {
+        const installBtn = document.getElementById('pwaInstallBtn');
+        if (!installBtn) return;
+
+        // Hide install button if already running inside the installed app
+        if (isStandalone) {
+          installBtn.classList.add('hidden');
+          return;
+        }
+
+        installBtn.addEventListener('click', async () => {
+          trackEvent('pwa_install_click', { method: deferredInstallPrompt ? 'native_prompt' : 'manual_guide' });
+          if (deferredInstallPrompt) {
+            try {
+              deferredInstallPrompt.prompt();
+              const choice = await deferredInstallPrompt.userChoice;
+              if (choice && choice.outcome === 'accepted') {
+                deferredInstallPrompt = null;
+              }
+            } catch (e) {}
+          } else {
+            const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+            const msg = isIOS
+              ? 'Safari Share icon tap karke "Add to Home Screen" chuno!'
+              : 'Chrome menu (⋮) tap karke "Install app" ya "Add to Home screen" chuno!';
+            if (typeof showToast === 'function') showToast(msg);
+          }
+        });
+      });
+
+      // Register Service Worker safely
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+        });
+      }
+    })();
+  </script>
 
   <noscript>
     <div style="max-width:900px;margin:20px auto;padding:16px;font-family:sans-serif;line-height:1.6;">

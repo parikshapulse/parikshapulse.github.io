@@ -1,0 +1,31 @@
+{
+  "name": "ParikshaPulse PRO — Current Affairs & Exam Hub",
+  "short_name": "ParikshaPulse",
+  "description": "Free daily Current Affairs 2026 (India & UP Special), latest govt exam forms, official PYQ papers, 24 examiner-trap MCQs & 100% private photo/signature KB resizer.",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#060913",
+  "theme_color": "#060913",
+  "lang": "hi-IN",
+  "categories": [
+    "education",
+    "utilities",
+    "news"
+  ],
+  "icons": [
+    {
+      "src": "./favicon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./favicon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
