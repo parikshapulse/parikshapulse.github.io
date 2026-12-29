@@ -188,6 +188,25 @@
       color: transparent;
     }
     .toast-enter { animation: toastIn 0.2s ease-out; }
+    /* Keep Google Translate UI clean & hide top bar */
+    .goog-te-banner-frame.skiptranslate, .goog-te-gadget-icon, #goog-gt-tt { display: none !important; }
+    body { top: 0 !important; }
+    .skiptranslate iframe { visibility: hidden !important; height: 0 !important; }
+    #google_translate_element select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(15, 23, 42, 0.9);
+      color: #f1f5f9;
+      outline: none;
+    }
+    html:not(.dark) #google_translate_element select {
+      background: #f8fafc;
+      color: #0f172a;
+    }
     @keyframes toastIn {
       from { opacity: 0; transform: translate(-50%, 12px); }
       to { opacity: 1; transform: translate(-50%, 0); }
@@ -240,8 +259,26 @@
         </button>
       </nav>
 
-      <!-- Theme Switcher -->
-      <div class="flex items-center gap-2 shrink-0">
+      <!-- Language + Theme Switchers -->
+      <div class="flex items-center gap-2 shrink-0 relative">
+        <button id="langToggleBtn" type="button" class="px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-cyan-300 hover:scale-105 transition flex items-center gap-1 text-[11px] font-bold" aria-label="Change language" title="Language / भाषा">
+          <i data-lucide="globe" class="w-4 h-4"></i>
+          <span id="langBadgeLabel">EN/HI</span>
+        </button>
+
+        <!-- Combo Language Popover -->
+        <div id="langMenu" class="hidden absolute right-0 top-12 w-72 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl shadow-2xl shadow-violet-950/30 p-3.5 z-50">
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-violet-600 dark:text-cyan-300 mb-2">1. Clean Mode (Zero Error)</div>
+          <div class="grid grid-cols-3 gap-1.5 mb-3">
+            <button type="button" data-ui-lang="hinglish" class="ui-lang-btn px-2 py-1.5 rounded-xl text-[11px] font-bold border border-cyan-500 bg-cyan-500/15 text-cyan-700 dark:text-cyan-200 transition">Hinglish</button>
+            <button type="button" data-ui-lang="en" class="ui-lang-btn px-2 py-1.5 rounded-xl text-[11px] font-bold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 transition">English</button>
+            <button type="button" data-ui-lang="hi" class="ui-lang-btn px-2 py-1.5 rounded-xl text-[11px] font-bold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 transition">हिन्दी</button>
+          </div>
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-300 mb-1.5">2. All Indian Languages (Full Page)</div>
+          <div id="google_translate_element" class="mb-2"></div>
+          <p class="text-[10px] text-slate-500 dark:text-slate-400 leading-snug">Full-page auto-translate: Hindi, Tamil, Telugu, Bengali, Marathi, Gujarati, Kannada, Malayalam, Punjabi, Odia, Urdu &amp; more.</p>
+        </div>
+
         <button id="themeToggleBtn" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-cyan-300 hover:scale-105 transition" aria-label="Toggle theme" title="Switch Dark / Light Mode">
           <i id="themeIcon" data-lucide="sun" class="w-4 h-4"></i>
         </button>
@@ -262,10 +299,10 @@
               UPDATED 29 DEC 2026 • 69 CA + 27 JOBS + 24 MCQs
             </div>
             <h1 class="font-display text-2xl sm:text-4xl font-bold tracking-tight leading-tight">
-              All-India Exams ka <span class="grad-text">Smart Power Hub</span>
+              <span data-i18n="heroTitlePrefix">All-India Exams ka</span> <span class="grad-text" data-i18n="heroTitleAccent">Smart Power Hub</span>
             </h1>
             <p class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
-              Verified Current Affairs (purane + naye), All-India Official PYQ Papers, Syllabus Demand Matcher, aur 100% private Form Tools — ek hi crazy fast hub mein.
+              <span data-i18n="heroDesc">Verified Current Affairs (purane + naye), All-India Official PYQ Papers, Syllabus Demand Matcher, aur 100% private Form Tools — ek hi crazy fast hub mein.</span>
             </p>
             <div class="flex flex-wrap items-center gap-2.5 mt-4">
               <button data-jump="exams" class="jump-btn px-4 py-2.5 rounded-xl bg-gradient-to-r from-violet-500 to-cyan-500 hover:brightness-110 text-white font-bold text-xs sm:text-sm shadow-lg shadow-cyan-500/25 flex items-center gap-1.5 transition">
@@ -365,7 +402,7 @@
     <section id="tab-exams" class="tab-panel">
       <div class="mb-5">
         <span class="text-[11px] font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">Live Tracker • Updated 29 Dec 2026 • Live Countdown</span>
-        <h2 class="font-display text-2xl sm:text-3xl font-bold mt-0.5">Latest Forms &amp; Upcoming Exam Calendar</h2>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold mt-0.5"><span data-i18n="examsHeading">Latest Forms &amp; Upcoming Exam Calendar</span></h2>
         <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">All-India &amp; UP ke active forms, last dates, aur Jan–Feb 2027 ke scheduled exams (official portal check karke apply karein).</p>
       </div>
 
@@ -392,7 +429,7 @@
       <div class="mb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
           <span class="text-[11px] font-bold uppercase tracking-widest text-cyan-600 dark:text-cyan-400">Official Government Archives</span>
-          <h2 class="font-display text-2xl sm:text-3xl font-bold mt-0.5">All-India Previous Year Papers (PYQ Vault)</h2>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold mt-0.5"><span data-i18n="pyqHeading">All-India Previous Year Papers (PYQ Vault)</span></h2>
           <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">Direct verified official portals — UPSC, SSC, Railways, Banking, UPPSC, Teaching & Defence ke asli papers download karo.</p>
         </div>
       </div>
@@ -2250,6 +2287,102 @@
       });
     });
   </script>
+  <script>
+    // ==================== COMBO LANGUAGE SWITCHER (NATIVE UI + ALL INDIAN LANGUAGES) ====================
+    const UI_I18N = {
+      hinglish: {
+        badge: 'HING',
+        heroTitlePrefix: 'All-India Exams ka',
+        heroTitleAccent: 'Smart Power Hub',
+        heroDesc: 'Verified Current Affairs (purane + naye), All-India Official PYQ Papers, Syllabus Demand Matcher, aur 100% private Form Tools — ek hi crazy fast hub mein.',
+        examsHeading: 'Latest Forms & Upcoming Exam Calendar',
+        pyqHeading: 'All-India Previous Year Papers (PYQ Vault)',
+        searchCA: 'Search topic (e.g. GST, Ayodhya, Ramsar, Budget, BSNL, UK CETA)...',
+        searchExams: 'Search job/exam (e.g. UPSRTC, Railway, NABARD, OICL, UPPSC, CRPF, Navy)...',
+        toast: 'UI language: Hinglish'
+      },
+      en: {
+        badge: 'EN',
+        heroTitlePrefix: 'All-India Exams',
+        heroTitleAccent: 'Smart Power Hub',
+        heroDesc: 'Verified Current Affairs (latest + archive), official All-India PYQ papers, syllabus demand matcher, and 100% private exam form tools — in one fast hub.',
+        examsHeading: 'Latest Forms & Upcoming Exam Calendar',
+        pyqHeading: 'All-India Previous Year Papers (PYQ Vault)',
+        searchCA: 'Search topics (e.g. GST, Ramsar, Nobel, DRDO, ISRO, Budget)...',
+        searchExams: 'Search job/exam (e.g. UPSRTC, Railway, NABARD, OICL, UPPSC, CRPF, Navy)...',
+        toast: 'UI language switched to English'
+      },
+      hi: {
+        badge: 'हिं',
+        heroTitlePrefix: 'अखिल भारतीय परीक्षाओं का',
+        heroTitleAccent: 'स्मार्ट पावर हब',
+        heroDesc: 'प्रमाणित करेंट अफेयर्स (नए + पुराने), आधिकारिक PYQ पेपर्स, सिलेबस मैचर, और 100% सुरक्षित फॉर्म टूल्स — एक ही तेज़ प्लेटफॉर्म पर।',
+        examsHeading: 'नवीनतम फॉर्म और आगामी परीक्षा कैलेंडर',
+        pyqHeading: 'अखिल भारतीय पिछले वर्षों के प्रश्न पत्र (PYQ Vault)',
+        searchCA: 'टॉपिक खोजें (जैसे GST, अयोध्या, रामसर, नोबेल, बजट, DRDO)...',
+        searchExams: 'नौकरी/परीक्षा खोजें (जैसे UPSRTC, रेलवे, NABARD, UPPSC, CRPF)...',
+        toast: 'भाषा हिन्दी में बदल दी गई'
+      }
+    };
+
+    function applyUiLang(lang, showMsg = true) {
+      const pack = UI_I18N[lang] || UI_I18N.hinglish;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (pack[key]) el.textContent = pack[key];
+      });
+      const caInput = document.getElementById('searchInput');
+      if (caInput && pack.searchCA) caInput.placeholder = pack.searchCA;
+      const exInput = document.getElementById('examSearchInput');
+      if (exInput && pack.searchExams) exInput.placeholder = pack.searchExams;
+      const badge = document.getElementById('langBadgeLabel');
+      if (badge) badge.textContent = pack.badge;
+
+      document.querySelectorAll('.ui-lang-btn').forEach(btn => {
+        const active = btn.getAttribute('data-ui-lang') === lang;
+        btn.className = active
+          ? 'ui-lang-btn px-2 py-1.5 rounded-xl text-[11px] font-bold border border-cyan-500 bg-cyan-500/15 text-cyan-700 dark:text-cyan-200 transition'
+          : 'ui-lang-btn px-2 py-1.5 rounded-xl text-[11px] font-bold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 transition';
+      });
+      try { localStorage.setItem('pp_ui_lang', lang); } catch (e) {}
+      if (showMsg && typeof showToast === 'function') showToast(pack.toast);
+    }
+
+    function googleTranslateElementInit() {
+      if (window.google && window.google.translate) {
+        new window.google.translate.TranslateElement({
+          pageLanguage: 'en',
+          includedLanguages: 'hi,en,bn,mr,te,ta,gu,kn,ml,or,pa,ur,as',
+          autoDisplay: false
+        }, 'google_translate_element');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const savedUiLang = (() => {
+        try { return localStorage.getItem('pp_ui_lang') || 'hinglish'; } catch (e) { return 'hinglish'; }
+      })();
+      applyUiLang(savedUiLang, false);
+
+      const toggleBtn = document.getElementById('langToggleBtn');
+      const menu = document.getElementById('langMenu');
+      if (toggleBtn && menu) {
+        toggleBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          menu.classList.toggle('hidden');
+        });
+        menu.addEventListener('click', (e) => e.stopPropagation());
+        document.addEventListener('click', () => menu.classList.add('hidden'));
+      }
+      document.querySelectorAll('.ui-lang-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          applyUiLang(btn.getAttribute('data-ui-lang'), true);
+        });
+      });
+    });
+  </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async defer></script>
+
   <noscript>
     <div style="max-width:900px;margin:20px auto;padding:16px;font-family:sans-serif;line-height:1.6;">
       <h1>ParikshaPulse PRO — Daily Current Affairs 2026, Exam Forms, PYQ &amp; Free Tools</h1>
