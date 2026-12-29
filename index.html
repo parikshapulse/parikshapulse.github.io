@@ -19,6 +19,8 @@
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="theme-color" content="#060913" />
   <link rel="canonical" href="https://parikshapulse.github.io/" />
+  <link rel="icon" type="image/png" sizes="512x512" href="https://parikshapulse.github.io/favicon.png" />
+  <link rel="apple-touch-icon" href="https://parikshapulse.github.io/favicon.png" />
 
   <!-- Open Graph / WhatsApp / Telegram Preview -->
   <meta property="og:type" content="website" />
@@ -27,9 +29,13 @@
   <meta property="og:title" content="ParikshaPulse PRO — Daily Current Affairs 2026, Exam Forms, PYQ &amp; Free Tools" />
   <meta property="og:description" content="59+ verified Current Affairs (India &amp; UP Special), 12 active/upcoming govt exam alerts, official PYQ portals, 20 examiner-trap MCQs, aur free Photo/Sign KB Resizer." />
   <meta property="og:locale" content="hi_IN" />
+  <meta property="og:image" content="https://parikshapulse.github.io/favicon.png" />
+  <meta property="og:image:width" content="512" />
+  <meta property="og:image:height" content="512" />
 
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://parikshapulse.github.io/favicon.png" />
   <meta name="twitter:title" content="ParikshaPulse PRO — Current Affairs 2026, Forms &amp; Free Exam Tools" />
   <meta name="twitter:description" content="Daily Current Affairs, UP Special GK, latest govt job forms, PYQ vault &amp; free photo KB resizer — ek hi mobile-first study hub." />
 
@@ -253,7 +259,7 @@
           <div class="max-w-2xl">
             <div class="inline-flex items-center gap-2 bg-white/10 border border-white/15 backdrop-blur px-3 py-1 rounded-full text-[11px] font-bold tracking-wide text-cyan-200 mb-3">
               <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              UPDATED 28 DEC 2026 • FORMS + CA + PYQ + MOCKS
+              UPDATED 29 DEC 2026 • 69 CA + 27 JOBS + 24 MCQs
             </div>
             <h1 class="font-display text-2xl sm:text-4xl font-bold tracking-tight leading-tight">
               All-India Exams ka <span class="grad-text">Smart Power Hub</span>
@@ -284,7 +290,7 @@
           <!-- Bento Quick Metrics -->
           <div class="grid grid-cols-2 gap-2.5 sm:gap-3 shrink-0 lg:w-64">
             <div class="rounded-2xl bg-white/10 border border-white/15 backdrop-blur p-3">
-              <div id="statTotalPosts" class="font-display text-2xl font-bold text-cyan-300">59</div>
+              <div id="statTotalPosts" class="font-display text-2xl font-bold text-cyan-300">69</div>
               <div class="text-[11px] text-slate-300 font-medium">New + Old CA</div>
             </div>
             <div class="rounded-2xl bg-white/10 border border-white/15 backdrop-blur p-3">
@@ -311,10 +317,16 @@
           <button data-era="Old (2025-26)" class="era-btn px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300">Purane (2025–26)</button>
         </div>
 
-        <button id="toggleSavedBtn" class="px-4 py-2 rounded-xl text-xs font-bold glass-card flex items-center justify-center gap-1.5 self-start sm:self-auto">
-          <i data-lucide="bookmark" class="w-3.5 h-3.5"></i>
-          <span>Saved Only</span>
-        </button>
+        <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+          <button id="copyTrapsBtn" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-500/20 to-violet-500/20 border border-amber-500/40 text-amber-600 dark:text-amber-300 hover:brightness-110 flex items-center gap-1.5 transition">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>Copy Top 10 Traps</span>
+          </button>
+          <button id="toggleSavedBtn" class="px-4 py-2 rounded-xl text-xs font-bold glass-card flex items-center justify-center gap-1.5">
+            <i data-lucide="bookmark" class="w-3.5 h-3.5"></i>
+            <span>Saved Only</span>
+          </button>
+        </div>
       </div>
 
       <!-- Search + Category Filter -->
@@ -352,16 +364,24 @@
     <!-- ==================== TAB: LATEST FORMS & UPCOMING EXAMS ==================== -->
     <section id="tab-exams" class="tab-panel">
       <div class="mb-5">
-        <span class="text-[11px] font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">Live Tracker • Updated 28 Dec 2026</span>
+        <span class="text-[11px] font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">Live Tracker • Updated 29 Dec 2026 • Live Countdown</span>
         <h2 class="font-display text-2xl sm:text-3xl font-bold mt-0.5">Latest Forms &amp; Upcoming Exam Calendar</h2>
         <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">All-India &amp; UP ke active forms, last dates, aur Jan–Feb 2027 ke scheduled exams (official portal check karke apply karein).</p>
       </div>
 
+      <div class="relative mb-3">
+        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+        <input id="examSearchInput" type="text" placeholder="Search job/exam (e.g. UPSRTC, Railway, NABARD, OICL, UPPSC, CRPF, Navy)..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700/80 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500/40" />
+      </div>
+
       <div id="examStatusFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-5">
-        <button data-ef="All" class="ef-chip px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-gradient-to-r from-violet-600 to-cyan-500 text-white">All Alerts</button>
+        <button data-ef="All" class="ef-chip px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-gradient-to-r from-violet-600 to-cyan-500 text-white">All Alerts (27)</button>
+        <button data-ef="Closing Soon" class="ef-chip px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-white dark:bg-slate-900 text-rose-600 dark:text-rose-300 border border-rose-500/30">🔥 Closing Soon</button>
         <button data-ef="Open Form" class="ef-chip px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Active Forms Open</button>
+        <button data-ef="UP Special" class="ef-chip px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">UP Jobs &amp; Exams</button>
+        <button data-ef="Railways & Defence" class="ef-chip px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Railways &amp; Defence</button>
+        <button data-ef="Banking & Insurance" class="ef-chip px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Banking &amp; Insurance</button>
         <button data-ef="Upcoming Exam" class="ef-chip px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Upcoming Exams</button>
-        <button data-ef="UP Special" class="ef-chip px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">UP Exams</button>
       </div>
 
       <div id="examsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6"></div>
@@ -789,6 +809,67 @@
   <script>
     // ==================== GROUNDED CURRENT AFFAIRS (NEW DEC 2026 + OLD 2025-26 ARCHIVE) ====================
     const BASE_POSTS = [
+      // === FRESH 29 DEC 2026 ===
+      {
+        id: 'ca-29-1', era: 'New (Dec 2026)', date: '29 Dec 2026', category: 'National',
+        title: 'Railways (Amendment) Bill 2026: Amends Railways Act 1989 & NIA Act 2008',
+        summary: '28 Dec 2026 ko Rail Mantri Ashwini Vaishnaw ne Rajya Sabha mein Bill pesh kiya. High-speed rail ke liye "notified railway" category aur track sabotage/stone-throwing par NIA probe ka prastav hai.',
+        keyFact: 'EXAMINER TRAP: Commission of Railway Safety (CRS) Civil Aviation Ministry ke andar hai (Railways nahi!). RPF = Union List, GRP = State List.'
+      },
+      {
+        id: 'ca-29-2', era: 'New (Dec 2026)', date: '29 Dec 2026', category: 'UP Special',
+        title: 'National Water Awards (NWA): Uttar Pradesh #1 Best State!',
+        summary: 'National Water Awards (NWA) mein Best State category mein Uttar Pradesh (UP) ne 1st rank haasil ki (2nd Haryana, 3rd Gujarat). Wahin JSJB Award mein Andhra Pradesh #1 raha.',
+        keyFact: 'JSJB Top 3: 1. Andhra Pradesh, 2. Chhattisgarh, 3. Madhya Pradesh • Chief Guest: CJI Surya Kant.'
+      },
+      {
+        id: 'ca-29-3', era: 'New (Dec 2026)', date: '29 Dec 2026', category: 'National',
+        title: 'President Droupadi Murmu ne Delhi Unauthorised Structures Law 2030 tak badhaya',
+        summary: 'Rashtrapati ne bill ko manzoori dekar Delhi ke unauthorised structures ko 31 Dec 2026 se badhakar 2030 tak suraksha (protection) de di hai.',
+        keyFact: 'Rajya Sabha passed 22 Dec 2026 • Lok Sabha passed 23 Dec 2026 • Initially valid till 31 Dec 2014.'
+      },
+      {
+        id: 'ca-29-4', era: 'New (Dec 2026)', date: '29 Dec 2026', category: 'National',
+        title: 'Motor Vehicles Bill 2026: Traffic Offences ke liye Points System & ONOE JPC Extension',
+        summary: 'Motor Vehicles Bill 2026 traffic offences ke liye points system prastavit karta hai. Saath hi One Nation One Election (ONOE) JPC ko Budget Session 2027 ke end tak extension mila.',
+        keyFact: 'Related: PM Modi ne CS meet mein har State ko 1 world-class tourist spot banane ko kaha.'
+      },
+      {
+        id: 'ca-29-5', era: 'New (Dec 2026)', date: '29 Dec 2026', category: 'Economy',
+        title: 'SEBI 216th Board Meeting: FPI ADF Withdrawn; Nov 2026 Inflows ₹1,65,555 Cr',
+        summary: 'SEBI ne apni 216th Board Meeting mein Foreign Portfolio Investors (FPIs) ke liye Additional Disclosure Framework (ADF) wapas liya. November 2026 mein FPI net inflow ₹1,65,555 Cr raha.',
+        keyFact: 'Top FPI Sector: Financial Services (₹83,318 Cr) > Auto (₹13,774 Cr) > Consumer Services (₹13,008 Cr).'
+      },
+      {
+        id: 'ca-29-6', era: 'New (Dec 2026)', date: '29 Dec 2026', category: 'Defence & Science',
+        title: 'ISRO ne Gaganyaan Splashdown ke liye CMUS Test Successfully Validate kiya',
+        summary: 'ISRO ne Gaganyaan mission ke Crew Module splashdown recovery ke liye CMUS test ko safaltapoorvak validate kar liya.',
+        keyFact: 'Also Dec 2026: India ki 1st indigenous H5N1 bird flu vaccine (chickens) = ICAR-NIHSAD, Bhopal.'
+      },
+      {
+        id: 'ca-29-7', era: 'New (Dec 2026)', date: '29 Dec 2026', category: 'National',
+        title: 'Karnataka ne Apsarakonda–Mugali mein apna pehla Marine Wildlife Sanctuary khola',
+        summary: 'Karnataka sarkar ne Apsarakonda–Mugali mein rajya ka pehla Marine Wildlife Sanctuary inaugurate kiya hai.',
+        keyFact: 'Environment + Tourism: VP C. P. Radhakrishnan ne Sri Vijaya Puram (Port Blair) mein 5-day Dweepotsav 2026 ka udghatan kiya.'
+      },
+      {
+        id: 'ca-29-8', era: 'New (Dec 2026)', date: '29 Dec 2026', category: 'Economy',
+        title: 'Gujarat CGD Policy 2026 Launched & Natural Gas Share Target 15% by 2030',
+        summary: 'Gujarat sarkar ne clean energy aur PNG connectivity badhane ke liye Gujarat City Gas Distribution (CGD) Policy, 2026 launch ki.',
+        keyFact: 'Static + CA: India ka natural gas share abhi ~6.7% hai; 2030 tak 15% target.'
+      },
+      {
+        id: 'ca-29-9', era: 'New (Dec 2026)', date: '29 Dec 2026', category: 'Awards',
+        title: 'Hasina Kharbhih ko pehla IOM Crossroads Award; Epidemic Preparedness Day 27 Dec',
+        summary: 'Hasina Kharbhih human trafficking rokne aur survivors ko support karne ke liye International Organization for Migration (IOM) Crossroads Award ki 1st recipient bani.',
+        keyFact: 'Important Day: International Day of Epidemic Preparedness = 27 December.'
+      },
+      {
+        id: 'ca-29-10', era: 'New (Dec 2026)', date: '29 Dec 2026', category: 'Sports',
+        title: 'Badminton Association of India (BAI) Elections: Himanta Biswa Sarma President',
+        summary: 'Himanta Biswa Sarma BAI President bane rahe; Pullela Gopichand Joint Secretary chune gaye. P. V. Sindhu aur Kidambi Srikanth Athletes Committee mein represent karenge.',
+        keyFact: 'Billiards: Sourav Kothari ne Min Sithu Tun ko 4–2 se harakar 2026 Grand Slam pura kiya.'
+      },
       // FRESH (26-28 Dec 2026)
       {
         id: 'ca-28-1', era: 'New (Dec 2026)', date: '28 Dec 2026', category: 'National',
@@ -1291,7 +1372,7 @@
       }
     ];
 
-    // ==================== QUIZ DATA (20 EXAMINER-TRAP MCQs) ====================
+    // ==================== QUIZ DATA (24 EXAMINER-TRAP MCQs) ====================
     const QUIZ_DATA = [
       { q: 'Dhanauri Wetland, jiske Ramsar proposal par NGT ne UP Govt ko 3 mahine ka time diya, kahan hai?', tag: 'UP Special • Dec 2026', options: ['Gautam Buddh Nagar (Greater Noida)', 'Unnao', 'Mainpuri', 'Varanasi'], answer: 0, explanation: 'Ye UP ke state bird Sarus crane ka major habitat hai.' },
       { q: 'December 2026 tak Bharat mein kul kitni Ramsar Sites hain?', tag: 'Environment • Dec 2026', options: ['89', '96', '103', '110'], answer: 2, explanation: '103 Ramsar Sites; sabse zyada Tamil Nadu (20) mein hain.' },
@@ -1312,7 +1393,11 @@
       { q: 'EXAMINER TRAP: 2026 ka pehla bilateral AI Strategic Dialogue Bharat ne kis desh ke saath kiya?', tag: 'Tech & IR Trap • 2026', options: ["USA", "United Kingdom", "Japan", "France"], answer: 2, explanation: '1st India-Japan AI Strategic Dialogue (Mumbai, 21 April 2026) tha — UK nahi!' },
       { q: 'India ne kis taluka ko apna pehla 100% PNG village connectivity taluka banaya (Dec 2026)?', tag: 'Economy • Dec 2026', options: ["Kalol", "Gandhinagar Taluka (Gujarat)", "Sanand", "Mehsana"], answer: 1, explanation: 'Gandhinagar Taluka ke sabhi 58 gaon PNG se jud gaye; Ranasan 58th village tha.' },
       { q: 'Ek hi calendar year (2026) mein National, World & Asian Billiards Grand Slam pura karne wale 2nd Indian kaun bane?', tag: 'Sports • Dec 2026', options: ["Pankaj Advani", "Sourav Kothari", "Aditya Mehta", "Geet Sethi"], answer: 1, explanation: 'Sourav Kothari ne Bangkok mein Asian Billiards title (4–2) jeetkar Pankaj Advani ke baad yeh feat achieve kiya.' },
-      { q: 'India aur Myanmar ka pehla bilateral tri-service HADR exercise (Nov 2026) ka naam kya hai?', tag: 'Defence Ex • Nov 2026', options: ["Tiger Triumph", "RAHAT MITRA", "KAZIND", "Garuda Shakti"], answer: 1, explanation: 'RAHAT MITRA (5–6 Nov 2026, Chennai). Tiger Triumph = India-USA, Garuda Shakti = India-Indonesia.' }
+      { q: 'India aur Myanmar ka pehla bilateral tri-service HADR exercise (Nov 2026) ka naam kya hai?', tag: 'Defence Ex • Nov 2026', options: ["Tiger Triumph", "RAHAT MITRA", "KAZIND", "Garuda Shakti"], answer: 1, explanation: 'RAHAT MITRA (5–6 Nov 2026, Chennai). Tiger Triumph = India-USA, Garuda Shakti = India-Indonesia.' },
+      { q: 'Railways (Amendment) Bill 2026 (28 Dec) mein Railways Act 1989 ke saath aur kaunsa Act amend ho raha hai?', tag: 'Polity Trap • 29 Dec 2026', options: ["IPC 1860", "NIA Act 2008", "Motor Vehicles Act 1988", "Environment Act 1986"], answer: 1, explanation: 'NIA Act 2008 amend ho raha hai taaki track sabotage/stone-throwing cases ki jaanch NIA kar sake. CRS Civil Aviation Ministry ke andar hai!' },
+      { q: 'National Water Awards (NWA) mein Best State category mein #1 rank kis rajya ko mili?', tag: 'UP Special • 29 Dec 2026', options: ["Gujarat", "Uttar Pradesh", "Haryana", "Andhra Pradesh"], answer: 1, explanation: 'NWA Best State: 1. Uttar Pradesh, 2. Haryana, 3. Gujarat. (JSJB Award mein Andhra Pradesh #1 raha.)' },
+      { q: 'India ki pehli indigenous H5N1 bird flu vaccine (chickens) kis sanstha ne banayi hai?', tag: 'Science • Dec 2026', options: ["Serum Institute Pune", "ICAR-NIHSAD, Bhopal", "AIIMS Delhi", "DRDO Gwalior"], answer: 1, explanation: 'ICAR-National Institute of High Security Animal Diseases (NIHSAD), Bhopal ne banayi.' },
+      { q: 'Karnataka ne apna pehla Marine Wildlife Sanctuary kahan inaugurate kiya?', tag: 'Environment • Dec 2026', options: ["Karwar Bay", "Apsarakonda–Mugali", "Malpe Coast", "Gokarna"], answer: 1, explanation: 'Apsarakonda–Mugali Karnataka ka pehla Marine Wildlife Sanctuary hai.' }
     ];
 
     // ==================== STATE ====================
@@ -1768,139 +1853,105 @@
       document.getElementById('jsonOutput').textContent = JSON.stringify(target, null, 2);
     }
 
-    // ==================== VERIFIED LIVE FORMS & UPCOMING EXAMS (28 DEC 2026) ====================
+    // ==================== VERIFIED LIVE FORMS, HIRING & EXAMS (29 DEC 2026 — 27 ENTRIES) ====================
     const LIVE_EXAMS = [
-      {
-        status: 'Open Form', tag: 'BANKING / NABARD',
-        title: 'NABARD Grade A 2026',
-        vacancies: '158 Posts',
-        importantDate: 'Last Date: 11 Jan 2027 • Phase-1: 1 Feb 2027',
-        eligibility: 'Age: 21–30 yrs • Basic Pay: ₹62,500',
-        note: 'Notification released 23 Dec 2026. Phase-2 scheduled 14 Mar 2027.',
-        url: 'https://www.ixambee.com/upcoming-government-exams'
-      },
-      {
-        status: 'Open Form', tag: 'INSURANCE',
-        title: 'UIICL Assistant 2026–27',
-        vacancies: 'Check Official Notice',
-        importantDate: 'Apply: 26 Dec 2026 – 14 Jan 2027',
-        eligibility: 'Online Exam + Regional Language Test',
-        note: 'Fresh application window open right now!',
-        url: 'https://www.ixambee.com/upcoming-government-exams'
-      },
-      {
-        status: 'Open Form', tag: 'INSURANCE',
-        title: 'OICL Recruitment 2026–27',
-        vacancies: 'Check Official Notice',
-        importantDate: 'Apply: 29 Dec 2026 – 12 Jan 2027 • Phase-1: 25 Jan 2027',
-        eligibility: 'Phase-2 scheduled 7 Mar 2027',
-        note: 'Form window opens tomorrow (29 Dec 2026).',
-        url: 'https://www.ixambee.com/upcoming-government-exams'
-      },
-      {
-        status: 'Open Form', tag: 'BANKING',
-        title: 'Bank of Maharashtra Generalist Officer',
-        vacancies: 'Check Official Notice',
-        importantDate: 'Last Date: 31 Dec 2026 (3 Days Left!)',
-        eligibility: '16 Dec – 31 Dec 2026 window',
-        note: 'Closing very soon — apply before year end.',
-        url: 'https://www.ixambee.com/upcoming-government-exams'
-      },
-      {
-        status: 'UP Special', tag: 'UPPSC • OPEN / CORRECTION',
-        title: 'UPPSC PCS-J (Civil Judge Jr Div) 2026',
-        vacancies: '365 Posts',
-        importantDate: 'Extended Last Date / Notice: 8 Jan 2027',
-        eligibility: 'Age: 22–35 yrs • Basic Pay: ₹77,840',
-        note: 'Advt No. A-6/E-1/2026 live on uppsc.up.nic.in.',
-        url: 'https://uppsc.up.nic.in/'
-      },
-      {
-        status: 'Upcoming Exam', tag: 'RAILWAYS',
-        title: 'RRB NTPC UG (CEN 07/2026) CBT-1',
-        vacancies: '1,688 Posts',
-        importantDate: 'Exam: 2 Jan – 11 Jan 2027',
-        eligibility: 'Age: 18–30 yrs • 90 min CBT (+1 / -0.33)',
-        note: 'Starts in 5 days! Focus on Science, GK & Arithmetic.',
-        url: 'https://www.ndl.gov.in/ndl_cd'
-      },
-      {
-        status: 'Upcoming Exam', tag: 'UPSC',
-        title: 'UPSC CSE & IFoS 2027 Notification',
-        vacancies: '2027 Cycle (933 in 2026)',
-        importantDate: 'Notification: 13 Jan 2027 • Prelims: 23 May 2027',
-        eligibility: 'Age: 21–32 yrs • Fee: ₹100',
-        note: 'Official UPSC Prelims/Mains PYQs available in PYQ Vault.',
-        url: 'https://www.upsc.gov.in/'
-      },
-      {
-        status: 'Upcoming Exam', tag: 'RAILWAYS',
-        title: 'RRB JE (CEN 04/2026) CBT-2',
-        vacancies: '4,487 Posts',
-        importantDate: 'CBT-2 Exam: 19 Jan 2027',
-        eligibility: 'Basic Pay: ₹35,400',
-        note: 'CBT-1 result declared 21 Dec 2026.',
-        url: 'https://www.ndl.gov.in/ndl_cd'
-      },
-      {
-        status: 'Upcoming Exam', tag: 'DEFENCE',
-        title: 'IAF AFCAT 01/2027',
-        vacancies: '284 Posts',
-        importantDate: 'Admit Card: 27 Jan 2027 • Exam: 31 Jan 2027',
-        eligibility: 'Age: 20–24/26 yrs • 120 min (+3 / -1)',
-        note: 'Applications closed 11 Dec; final revision phase.',
-        url: 'https://www.upsc.gov.in/exam-documents/question-papers/'
-      },
-      {
-        status: 'UP Special', tag: 'UPSSSC CALENDAR 2027',
-        title: 'UPSSSC Jan–Mar 2027 Mains & PET/PST',
-        vacancies: 'JE Agri / Mech / Elec, Forest Guard & More',
-        importantDate: 'Mains: 10 Jan – 31 Jan 2027 • PET/PST: Feb–Mar 2027',
-        eligibility: 'JE Agri (10 Jan), JE Mech/Elec (31 Jan)',
-        note: 'Official calendar released 1 Dec 2026 on upsssc.gov.in.',
-        url: 'https://testbook.com/news/upsssc-exam-calendar-2027-out/'
-      },
-      {
-        status: 'Upcoming Exam', tag: 'SSC',
-        title: 'SSC CHSL Tier-I & SSC GD 2027',
-        vacancies: 'CHSL: 2,536 | GD: 25,487 (2026)',
-        importantDate: 'CHSL Tier-I ongoing till 31 Dec • GD CBT: Jan–Mar 2027',
-        eligibility: '60 min Tier-I (+2 / -0.5 marking)',
-        note: 'Check official SSC portal (ssc.gov.in) for admit cards.',
-        url: 'https://sscportal.in/papers'
-      },
-      {
-        status: 'Upcoming Exam', tag: 'SEBI / REGULATORY',
-        title: 'SEBI Grade A (2026 Cycle) & RBI Grade B',
-        vacancies: '135 (SEBI 2025 ref)',
-        importantDate: 'SEBI Form: 29 Jan 2027 • RBI Gr-B Form: Feb 2027',
-        eligibility: 'High-pay regulatory officer exams',
-        note: 'Great time to start Quant, Reasoning, Finance & Management prep.',
-        url: 'https://www.ixambee.com/upcoming-government-exams'
-      }
+      { status: 'UP Special', sector: 'UP', deadline: '2026-12-29', tag: 'UP WOMEN • CLOSING TODAY', title: 'Saharanpur Anganwadi Sahayika Recruitment 2026', vacancies: '472 Posts', importantDate: 'Last Date: 29 Dec 2026 (TODAY!)', eligibility: 'Women candidates • Advt 2026-27', note: 'Final day to apply online.', url: 'https://www.bookofexams.in/jobs/' },
+      { status: 'Open Form', sector: 'Banking', deadline: '2026-12-30', tag: 'AIIMS DELHI', title: 'AIIMS Delhi Junior Resident 2026–27', vacancies: '220 Posts', importantDate: 'Last Date: 30 Dec 2026', eligibility: 'Advt F.01/2027-AS/JR', note: 'Medical graduates check official AIIMS portal.', url: 'https://www.bookofexams.in/jobs/' },
+      { status: 'Open Form', sector: 'Banking', deadline: '2026-12-31', tag: 'BANKING', title: 'Bank of Maharashtra Generalist Officer', vacancies: '500 Posts', importantDate: 'Last Date: 31 Dec 2026', eligibility: 'Apply window: 16–31 Dec 2026', note: 'Closing this week — apply immediately.', url: 'https://www.ixambee.com/upcoming-government-exams' },
+      { status: 'Open Form', sector: 'Banking', deadline: '2026-12-31', tag: 'PSU / FINANCE', title: 'BGSSL Officer, Manager & Executive', vacancies: '2,313 Posts', importantDate: 'Last Date: 31 Dec 2026', eligibility: 'Various Officer / Manager / Exec roles', note: 'Mega recruitment closing on year-end.', url: 'https://www.indgovtjobs.in/2015/10/Government-Jobs.html' },
+      { status: 'Open Form', sector: 'Central', deadline: '2026-12-31', tag: 'AGRICULTURE / CENTRAL', title: 'ICAR ASRB Technical Assistant (T-3 & T-4)', vacancies: '1,393 Posts', importantDate: 'Last Date: 31 Dec 2026', eligibility: 'Technical & Senior Technical Assistant', note: 'Apply before 31 Dec 2026.', url: 'https://www.indgovtjobs.in/2015/10/Government-Jobs.html' },
+      { status: 'Open Form', sector: 'Central', deadline: '2027-01-05', tag: 'HEALTH / STATE GOVT', title: 'Meghalaya DHS Staff Nurse 2026', vacancies: '713 Posts', importantDate: 'Last Date: 5 Jan 2027', eligibility: 'Directorate of Health Services (MI)', note: 'Active healthcare recruitment.', url: 'https://www.bookofexams.in/jobs/' },
+      { status: 'Open Form', sector: 'Central', deadline: '2027-01-06', tag: 'PSU APPRENTICE', title: 'NLC India Limited Apprentices 2026', vacancies: '544 Posts', importantDate: 'Last Date: 6 Jan 2027', eligibility: 'Apprentice training seats', note: 'Good opportunity for diploma/ITI/grads.', url: 'https://www.indgovtjobs.in/2015/10/Government-Jobs.html' },
+      { status: 'UP Special', sector: 'UP', deadline: '2027-01-08', tag: 'UP STATE PSU • BIG HIRING', title: 'UPSRTC Conductor Recruitment 2026', vacancies: '4,087 Posts (Contract)', importantDate: 'Last Date: 8 Jan 2027', eligibility: 'UP State Road Transport Corp.', note: 'Biggest UP contract recruitment live right now!', url: 'https://www.bookofexams.in/jobs/' },
+      { status: 'UP Special', sector: 'UP', deadline: '2027-01-08', tag: 'UPPSC • OPEN / NOTICE', title: 'UPPSC PCS-J (Civil Judge Jr Div) 2026', vacancies: '365 Posts', importantDate: 'Extended Last Date: 8 Jan 2027', eligibility: 'Age: 22–35 yrs • Basic Pay: ₹77,840', note: 'Advt No. A-6/E-1/2026 live on uppsc.up.nic.in.', url: 'https://uppsc.up.nic.in/' },
+      { status: 'Open Form', sector: 'State', deadline: '2027-01-08', tag: 'MPPSC STATE PSC', title: 'MPPSC State Service Exam 2027', vacancies: '361 Posts', importantDate: 'Last Date: 8 Jan 2027', eligibility: 'Advt 15/2026 • State Civil Services', note: 'Important neighbouring state PSC form.', url: 'https://www.bookofexams.in/jobs/' },
+      { status: 'Open Form', sector: 'Banking', deadline: '2027-01-10', tag: 'BANKING / INDIA POST', title: 'IPPB Junior Associate & Assistant Manager (Scale-I)', vacancies: '285 Posts', importantDate: 'Last Date: 10 Jan 2027', eligibility: 'India Post Payments Bank', note: 'Fresh banking opportunity closing 10 Jan.', url: 'https://www.indgovtjobs.in/2015/10/Government-Jobs.html' },
+      { status: 'Open Form', sector: 'Banking', deadline: '2027-01-11', tag: 'BANKING / NABARD', title: 'NABARD Grade A (Assistant Manager) 2026', vacancies: '158 Posts', importantDate: 'Last Date: 11 Jan 2027 • Phase-1: 1 Feb 2027', eligibility: 'Age: 21–30 yrs • Basic Pay: ₹62,500', note: 'Phase-2 scheduled 14 Mar 2027.', url: 'https://www.ixambee.com/upcoming-government-exams' },
+      { status: 'Open Form', sector: 'Banking', deadline: '2027-01-12', tag: 'INSURANCE • OPENS TODAY', title: 'OICL Administrative Officer (AO) Scale-I', vacancies: '596 Posts', importantDate: 'Apply: 29 Dec 2026 – 12 Jan 2027', eligibility: 'Phase-1: 25 Jan • Phase-2: 7 Mar 2027', note: 'Application window opens TODAY (29 Dec)!', url: 'https://www.ixambee.com/upcoming-government-exams' },
+      { status: 'Open Form', sector: 'Banking', deadline: '2027-01-14', tag: 'INSURANCE', title: 'UIIC Assistant Recruitment 2026–27', vacancies: '400 Posts', importantDate: 'Apply: 26 Dec 2026 – 14 Jan 2027', eligibility: 'Online Exam + Regional Language Test', note: 'Fresh insurance assistant hiring live now.', url: 'https://www.ixambee.com/upcoming-government-exams' },
+      { status: 'Open Form', sector: 'State', deadline: '2027-01-18', tag: 'STATE PSU • PUNJAB', title: 'PSPCL Clerk Recruitment 2026', vacancies: '450 Posts', importantDate: 'Last Date: 18 Jan 2027', eligibility: 'CRA 319/26 • Fee ₹1,416 (SC/PwD ₹885)', note: 'Check eligibility on official PSPCL notice.', url: 'https://www.bookofexams.in/jobs/' },
+      { status: 'Open Form', sector: 'Railways', deadline: '2027-01-21', tag: 'RAILWAYS APPRENTICE', title: 'RRC Eastern Railway Act Apprentice 2026–27', vacancies: '3,304 Posts', importantDate: 'Last Date: 21 Jan 2027', eligibility: 'Fitter, Electrician & ITI Trades', note: 'Huge Eastern Railway trade hiring.', url: 'https://www.indgovtjobs.in/2015/10/Government-Jobs.html' },
+      { status: 'Open Form', sector: 'Central', deadline: '2027-01-22', tag: 'IIT DELHI', title: 'IIT Delhi Non-Teaching Posts 2026', vacancies: '200 Posts', importantDate: 'Last Date: 22 Jan 2027', eligibility: 'Engineer, Officer, Assistant • Fee ₹1,500/₹750', note: 'Prestigious central institute jobs.', url: 'https://www.bookofexams.in/jobs/' },
+      { status: 'Open Form', sector: 'Railways', deadline: '2027-01-23', tag: 'RAILWAYS MEGA HIRING', title: 'RRC Western Railway Apprentice 2026', vacancies: '6,473 Posts', importantDate: 'Last Date: 23 Jan 2027', eligibility: 'Fee: ₹100 (Nil for SC/ST/PwBD/Women)', note: 'Largest single apprenticeship notice right now!', url: 'https://www.bookofexams.in/jobs/' },
+      { status: 'Open Form', sector: 'Defence', deadline: '2027-01-30', tag: 'DEFENCE / CRPF', title: 'CRPF Paramedical Staff Recruitment 2026', vacancies: '502 Posts', importantDate: 'Last Date: 30 Jan 2027', eligibility: 'Fee: ₹200 Gr-B / ₹100 Gr-C (Nil Women/SC/ST)', note: 'Pan-India central paramedical hiring.', url: 'https://www.bookofexams.in/jobs/' },
+      { status: 'Open Form', sector: 'Defence', deadline: '2027-02-04', tag: 'INDIAN NAVY', title: 'Indian Navy SSC Officer (Jan 2028 Course)', vacancies: '270 Posts', importantDate: 'Last Date: 4 Feb 2027', eligibility: 'Training at INA Ezhimala, Kerala', note: 'Direct officer entry • Apply before 4 Feb.', url: 'https://www.bookofexams.in/jobs/' },
+      { status: 'Upcoming Exam', sector: 'Railways', deadline: '2027-01-02', tag: 'RAILWAYS EXAM', title: 'RRB NTPC UG (CEN 07/2026) CBT-1', vacancies: '1,688 Posts', importantDate: 'Exam: 2 Jan – 11 Jan 2027', eligibility: 'Age: 18–30 yrs • 90 min CBT (+1 / -0.33)', note: 'Starts in 4 days! Final mock revision mode.', url: 'https://www.ndl.gov.in/ndl_cd' },
+      { status: 'UP Special', sector: 'UP', deadline: '2027-01-10', tag: 'UPSSSC CALENDAR 2027', title: 'UPSSSC Jan–Mar 2027 Mains & PET/PST', vacancies: 'JE Agri / Mech / Elec, Forest Guard & More', importantDate: 'JE Agri: 10 Jan • JE Mech/Elec: 31 Jan 2027', eligibility: 'Forest Guard PST/PET: Feb 2027', note: 'Official calendar released 1 Dec 2026 on upsssc.gov.in.', url: 'https://testbook.com/news/upsssc-exam-calendar-2027-out/' },
+      { status: 'Upcoming Exam', sector: 'Defence', deadline: '2027-01-13', tag: 'UPSC 2027', title: 'UPSC CSE, IFoS & CDS (I) 2027', vacancies: 'CDS (I): 451 Posts • CSE 2027 Notification Soon', importantDate: 'CSE Notification: 13 Jan 2027 • Prelims: 23 May', eligibility: 'Age: 21–32 yrs (CSE) • Fee: ₹100', note: 'Use official UPSC PYQs inside PYQ Vault.', url: 'https://www.upsc.gov.in/' },
+      { status: 'Upcoming Exam', sector: 'Railways', deadline: '2027-01-19', tag: 'RAILWAYS EXAM', title: 'RRB JE (CEN 04/2026) CBT-2', vacancies: '4,487 Posts', importantDate: 'CBT-2 Exam: 19 Jan 2027', eligibility: 'Basic Pay: ₹35,400', note: 'CBT-1 result declared 21 Dec 2026.', url: 'https://www.ndl.gov.in/ndl_cd' },
+      { status: 'Upcoming Exam', sector: 'Banking', deadline: '2027-01-29', tag: 'SEBI / REGULATORY', title: 'SEBI Grade A (Assistant Manager) & RBI Gr-B', vacancies: '184 Posts (SEBI)', importantDate: 'SEBI Form Starts: 29 Jan 2027 • RBI: Feb 2027', eligibility: 'High-pay regulatory officer exams', note: 'High-priority upcoming notification.', url: 'https://www.indgovtjobs.in/2015/10/Government-Jobs.html' },
+      { status: 'Upcoming Exam', sector: 'Defence', deadline: '2027-01-31', tag: 'DEFENCE EXAM', title: 'IAF AFCAT 01/2027', vacancies: '284 Posts', importantDate: 'Admit Card: 27 Jan • Exam: 31 Jan 2027', eligibility: '120 min CBT (+3 / -1)', note: 'Applications closed; focus on revision.', url: 'https://www.upsc.gov.in/exam-documents/question-papers/' },
+      { status: 'Upcoming Exam', sector: 'Central', deadline: '2027-01-31', tag: 'SSC & OSSC', title: 'SSC CHSL Tier-I, Steno C & OSSC CGL 2026', vacancies: 'Steno C: 320 • OSSC CGL: 1,133 • GD: 25,487', importantDate: 'CHSL till 31 Dec • GD CBT: Jan–Mar 2027', eligibility: 'Check ssc.gov.in & ossc.gov.in', note: 'Upcoming 2027 major SSC & state CGL cycles.', url: 'https://sscportal.in/papers' }
     ];
 
     let activeExamFilter = 'All';
+    let examSearchQuery = '';
+
+    function getDaysLeftBadge(deadlineStr, status) {
+      if (!deadlineStr) return '';
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const [y, m, d] = deadlineStr.split('-').map(Number);
+      const target = new Date(y, m - 1, d);
+      const diff = Math.round((target - today) / (1000 * 60 * 60 * 24));
+      if (diff === 0) return '<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-rose-500 text-white animate-pulse">CLOSES TODAY</span>';
+      if (diff > 0 && diff <= 3) return `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-600 dark:text-rose-300 border border-rose-500/40">${diff}d LEFT</span>`;
+      if (diff > 3 && diff <= 10) return `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/30">${diff}d LEFT</span>`;
+      if (diff > 10) return `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">${diff}d left</span>`;
+      return '';
+    }
+
+    function isClosingSoon(deadlineStr) {
+      if (!deadlineStr) return false;
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const [y, m, d] = deadlineStr.split('-').map(Number);
+      const diff = Math.round((new Date(y, m - 1, d) - today) / (1000 * 60 * 60 * 24));
+      return diff >= 0 && diff <= 10;
+    }
+
+    function copyExamCard(idx) {
+      const e = LIVE_EXAMS[idx];
+      if (!e) return;
+      const text = `🔔 ${e.title}\n📌 Posts: ${e.vacancies}\n📅 ${e.importantDate}\nℹ️ ${e.eligibility}\n🔗 Notice: ${e.url}\n— Shared via ParikshaPulse PRO (https://parikshapulse.github.io/)`;
+      navigator.clipboard?.writeText(text).then(() => {
+        showToast('Job alert copied! WhatsApp/Telegram par paste karo.');
+      }).catch(() => showToast('Copy fail hua, manual copy karein.'));
+    }
 
     function renderExamsList() {
       const grid = document.getElementById('examsGrid');
       if (!grid) return;
-      const items = LIVE_EXAMS.filter(x => {
-        if (activeExamFilter === 'All') return true;
-        if (activeExamFilter === 'UP Special') return x.status === 'UP Special';
-        return x.status === activeExamFilter;
+      const q = examSearchQuery.trim().toLowerCase();
+      const items = LIVE_EXAMS.map((x, idx) => ({ ...x, _idx: idx })).filter(x => {
+        if (activeExamFilter === 'Closing Soon' && !isClosingSoon(x.deadline)) return false;
+        if (activeExamFilter === 'Open Form' && x.status !== 'Open Form') return false;
+        if (activeExamFilter === 'Upcoming Exam' && x.status !== 'Upcoming Exam') return false;
+        if (activeExamFilter === 'UP Special' && x.status !== 'UP Special' && x.sector !== 'UP') return false;
+        if (activeExamFilter === 'Railways & Defence' && !['Railways', 'Defence'].includes(x.sector)) return false;
+        if (activeExamFilter === 'Banking & Insurance' && x.sector !== 'Banking') return false;
+        if (q && !(x.title + ' ' + x.tag + ' ' + x.vacancies + ' ' + x.importantDate + ' ' + x.eligibility + ' ' + x.note).toLowerCase().includes(q)) return false;
+        return true;
       });
+      if (!items.length) {
+        grid.innerHTML = '<div class="col-span-full text-center py-10 glass-card rounded-2xl text-sm font-bold text-slate-400">Koi matching job/exam alert nahi mila. Search clear karke dekho.</div>';
+        return;
+      }
       grid.innerHTML = items.map(e => {
         const badgeStyle = e.status === 'Open Form'
           ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30'
           : e.status === 'UP Special'
           ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30'
           : 'bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border-cyan-500/30';
+        const countdown = getDaysLeftBadge(e.deadline, e.status);
         return `
           <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-2 mb-2.5 flex-wrap">
-                <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${badgeStyle}">${escapeHtml(e.status)}</span>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${badgeStyle}">${escapeHtml(e.status)}</span>
+                  ${countdown}
+                </div>
                 <span class="text-[10px] font-bold text-slate-500 dark:text-slate-400">${escapeHtml(e.tag)}</span>
               </div>
               <h3 class="font-display text-base sm:text-lg font-bold leading-snug mb-1">${escapeHtml(e.title)}</h3>
@@ -1911,10 +1962,16 @@
                 <div class="text-slate-500 dark:text-slate-400">${escapeHtml(e.note)}</div>
               </div>
             </div>
-            <a href="${escapeHtml(e.url)}" target="_blank" rel="noopener noreferrer" class="w-full py-2 rounded-xl bg-slate-900 dark:bg-white/10 hover:bg-violet-600 dark:hover:bg-cyan-500 dark:hover:text-slate-950 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition">
-              <span>Check Notice / Details</span>
-              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-            </a>
+            <div class="flex items-center gap-2">
+              <a href="${escapeHtml(e.url)}" target="_blank" rel="noopener noreferrer" class="flex-1 py-2 rounded-xl bg-slate-900 dark:bg-white/10 hover:bg-violet-600 dark:hover:bg-cyan-500 dark:hover:text-slate-950 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                <span>Check Notice</span>
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </a>
+              <button type="button" onclick="copyExamCard(${e._idx})" class="px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-xs font-bold flex items-center gap-1 transition" title="Copy for WhatsApp / Telegram">
+                <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+                <span>Share</span>
+              </button>
+            </div>
           </div>
         `;
       }).join('');
@@ -1935,6 +1992,39 @@
       calculatePercentage();
       renderJsonExport();
       if (window.lucide) lucide.createIcons();
+
+      // Live exam search
+      const examSearchEl = document.getElementById('examSearchInput');
+      if (examSearchEl) {
+        examSearchEl.addEventListener('input', (ev) => {
+          examSearchQuery = ev.target.value || '';
+          renderExamsList();
+        });
+      }
+
+      // Copy Top 10 Examiner Traps for WhatsApp/Telegram/Notes
+      const copyTrapsBtn = document.getElementById('copyTrapsBtn');
+      if (copyTrapsBtn) {
+        copyTrapsBtn.addEventListener('click', () => {
+          const lines = [
+            '🔥 ParikshaPulse PRO — Top 10 Examiner Traps (29 Dec 2026)',
+            '1. Railways (Amendment) Bill 2026: Amends Railways Act 1989 + NIA Act 2008. CRS = Civil Aviation Ministry (NOT Railways!).',
+            '2. National Water Awards: Uttar Pradesh #1 Best State! (JSJB: Andhra Pradesh #1).',
+            '3. Ramsar Tally: India 103 sites (Sauj Jheel UP + Sukhna Chandigarh added). Chhari Dhand = Gujarat!',
+            '4. Global Hunger Index 2025: 102/123 (Welthungerhilfe & Concern Worldwide — NOT UNDP!).',
+            '5. HDI 2025: 130/193 (UNDP, 0.685) | Press Freedom 2026: 157/180 (RSF) | Happiness 2026: 116/147.',
+            '6. DRDO Chairman: Dr. Jagannath Nayak (2 Dec 2026) | ISRO: Dr. V. Narayanan | Air Chief (29th): ACM Ashutosh Dixit.',
+            '7. Nobel Peace 2026 (Navi Pillay) = Oslo, Norway; baaki sab Stockholm, Sweden.',
+            '8. 1st AI Strategic Dialogue = India–JAPAN (Mumbai, Apr 2026) — UK nahi!',
+            '9. ISRO GSLV-F18 = NVS-03 (NavIC) | GSLV-F17 = EOS-05 | Chandrayaan-4 site = Mons Mouton.',
+            '10. SEBI 216th Board: ADF withdrawn for FPIs; Nov 2026 FPI inflows ₹1,65,555 Cr.',
+            '📲 Free PYQ, 24 Trap MCQs & Photo KB Resizer: https://parikshapulse.github.io/'
+          ].join('\n');
+          navigator.clipboard?.writeText(lines).then(() => {
+            showToast('Top 10 Examiner Traps copied! Kahin bhi paste karo.');
+          }).catch(() => showToast('Copy fail hua.'));
+        });
+      }
 
       // Theme toggle
       document.getElementById('themeToggleBtn').addEventListener('click', () => {
