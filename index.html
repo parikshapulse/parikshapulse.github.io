@@ -80,7 +80,7 @@
             "name": "Abhi kaunse bade sarkari exam forms open hain (Dec 2026 – Jan 2027)?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Bank of Maharashtra Generalist Officer (31 Dec 2026), UPPSC PCS-J 2026 (extended notice upto 8 Jan 2027), NABARD Grade A 2026 (11 Jan 2027), OICL (12 Jan 2027), aur UIICL Assistant (14 Jan 2027)."
+              "text": "Bank of Maharashtra Generalist Officer (31 Dec 2026), UPPSC PCS-J 2026 (last date 2 Jan 2027, correction 8 Jan 2027), NABARD Grade A 2026 (11 Jan 2027), OICL (12 Jan 2027), aur UIICL Assistant (14 Jan 2027)."
             }
           },
           {
@@ -284,7 +284,7 @@
 
         <!-- Combo Language Popover -->
         <div id="langMenu" class="hidden absolute right-0 top-12 w-72 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl shadow-2xl shadow-violet-950/30 p-3.5 z-50">
-          <div class="text-[11px] font-extrabold uppercase tracking-wider text-violet-600 dark:text-cyan-300 mb-2">1. Clean Mode (Zero Error)</div>
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-violet-600 dark:text-cyan-300 mb-2">1. Clean Mode (Quick Switch)</div>
           <div class="grid grid-cols-3 gap-1.5 mb-3">
             <button type="button" data-ui-lang="hinglish" class="ui-lang-btn px-2 py-1.5 rounded-xl text-[11px] font-bold border border-cyan-500 bg-cyan-500/15 text-cyan-700 dark:text-cyan-200 transition">Hinglish</button>
             <button type="button" data-ui-lang="en" class="ui-lang-btn px-2 py-1.5 rounded-xl text-[11px] font-bold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 transition">English</button>
@@ -312,7 +312,7 @@
           <div class="max-w-2xl">
             <div class="inline-flex items-center gap-2 bg-white/10 border border-white/15 backdrop-blur px-3 py-1 rounded-full text-[11px] font-bold tracking-wide text-cyan-200 mb-3">
               <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              UPDATED 29 DEC 2026 • 69 CA + 27 JOBS + 24 MCQs
+              UPDATED 29 DEC 2026 • 135 CA + 29 JOBS + 24 MCQs
             </div>
             <h1 class="font-display text-2xl sm:text-4xl font-bold tracking-tight leading-tight">
               <span data-i18n="heroTitlePrefix">All-India Exams ka</span> <span class="grad-text" data-i18n="heroTitleAccent">Smart Power Hub</span>
@@ -805,73 +805,6 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 5: ADD POST (MOBILE ADMIN) ==================== -->
-    <section id="tab-post" class="tab-panel hidden" style="display:none !important;" aria-hidden="true">
-      <div class="max-w-2xl mx-auto space-y-5">
-        <div class="glass-card rounded-3xl p-5 sm:p-6">
-          <h2 class="font-display text-xl font-bold">Mobile Post Studio (+ Add Current Affairs)</h2>
-          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5 mb-5">Phone se daily naya post daalo — turant feed mein save hoga, aur JSON code copy karke website mein permanent update kar sakte ho.</p>
-          <form id="addPostForm" class="space-y-4">
-            <div>
-              <label for="postTitle" class="block text-sm font-semibold mb-1">Headline *</label>
-              <input id="postTitle" type="text" required placeholder="e.g. UPPSC ne naya exam calendar jari kiya..." class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm" />
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div>
-                <label for="postCategory" class="block text-sm font-semibold mb-1">Category</label>
-                <select id="postCategory" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm">
-                  <option value="UP Special">UP Special</option>
-                  <option value="National">National</option>
-                  <option value="Economy">Economy</option>
-                  <option value="Defence & Science">Defence & Science</option>
-                  <option value="Sports">Sports</option>
-                </select>
-              </div>
-              <div>
-                <label for="postEra" class="block text-sm font-semibold mb-1">Archive Era</label>
-                <select id="postEra" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm">
-                  <option value="New (Dec 2026)">New (Dec 2026)</option>
-                  <option value="Old (2025-26)">Old (2025-26)</option>
-                </select>
-              </div>
-              <div>
-                <label for="postDate" class="block text-sm font-semibold mb-1">Date</label>
-                <input id="postDate" type="text" value="27 Dec 2026" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm" />
-              </div>
-            </div>
-            <div>
-              <label for="postSummary" class="block text-sm font-semibold mb-1">Short Summary *</label>
-              <textarea id="postSummary" rows="2" required placeholder="2 lines mein news explain karo..." class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm"></textarea>
-            </div>
-            <div>
-              <label for="postFact" class="block text-sm font-semibold mb-1">Exam Key Fact (Optional)</label>
-              <input id="postFact" type="text" placeholder="e.g. Budget, HQ, Winner, Article..." class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm" />
-            </div>
-            <div class="flex flex-wrap gap-3 pt-1">
-              <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 text-white font-bold text-sm flex items-center gap-1.5">
-                <i data-lucide="plus" class="w-4 h-4"></i>
-                Publish to Feed
-              </button>
-              <button type="button" id="clearCustomPostsBtn" class="px-4 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold text-sm">
-                Reset Custom Posts
-              </button>
-            </div>
-          </form>
-        </div>
-
-        <div class="rounded-3xl bg-slate-950 border border-slate-800 p-5 text-slate-100">
-          <div class="flex items-center justify-between gap-2 mb-2">
-            <div class="text-sm font-bold text-cyan-300">JSON Code (Permanent Website Update)</div>
-            <button id="copyJsonBtn" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold flex items-center gap-1.5">
-              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-              Copy JSON
-            </button>
-          </div>
-          <pre id="jsonOutput" class="text-xs bg-black/50 p-3 rounded-xl overflow-x-auto max-h-48 text-emerald-300"></pre>
-        </div>
-      </div>
-    </section>
-
 
     <!-- AdSense-Ready Trust Footer -->
     <footer class="mt-10 pt-6 border-t border-slate-200/80 dark:border-slate-800/80 text-center space-y-2 pb-4">
@@ -880,7 +813,8 @@
         Disclaimer: ParikshaPulse ek independent educational utility aur study portal hai (kisi sarkari sanstha se affiliated nahi). Apply karne se pehle official website par notification zaroor verify karein.
       </p>
       <div class="text-[11px] text-slate-400">© 2026 ParikshaPulse • Free Exam Tools, Daily Current Affairs, PYQ &amp; Syllabus Hub</div>
-    </footer>
+      <p class="mt-2"><a href="https://parikshapulse.github.io/privacy-about-contact.html" class="underline hover:text-cyan-300">About, Privacy &amp; Contact</a></p>
+  </footer>
   </main>
 
   <!-- Mobile Bottom Navigation -->
@@ -2351,10 +2285,7 @@
       else { d.textContent = 'Pass / Third Div'; d.className = 'text-xs font-bold px-3 py-1 rounded-full bg-slate-500/15 text-slate-500'; }
     }
 
-    function renderJsonExport() {
-      const target = customPosts.length > 0 ? customPosts : [BASE_POSTS[0]];
-      document.getElementById('jsonOutput').textContent = JSON.stringify(target, null, 2);
-    }
+    function renderJsonExport() {}
 
     // ==================== VERIFIED LIVE FORMS, HIRING & EXAMS (29 DEC 2026 — 27 ENTRIES) ====================
     const LIVE_EXAMS = [
@@ -2368,7 +2299,7 @@
       { status: 'Open Form', sector: 'Central', deadline: '2027-01-05', tag: 'HEALTH / STATE GOVT', title: 'Meghalaya DHS Staff Nurse 2026', vacancies: '713 Posts', importantDate: 'Last Date: 5 Jan 2027', eligibility: 'Directorate of Health Services (MI)', note: 'Active healthcare recruitment.', url: 'https://www.bookofexams.in/jobs/' },
       { status: 'Open Form', sector: 'Central', deadline: '2027-01-06', tag: 'PSU APPRENTICE', title: 'NLC India Limited Apprentices 2026', vacancies: '544 Posts', importantDate: 'Last Date: 6 Jan 2027', eligibility: 'Apprentice training seats', note: 'Good opportunity for diploma/ITI/grads.', url: 'https://www.indgovtjobs.in/2015/10/Government-Jobs.html' },
       { status: 'UP Special', sector: 'UP', deadline: '2027-01-08', tag: 'UP STATE PSU • BIG HIRING', title: 'UPSRTC Conductor Recruitment 2026', vacancies: '4,087 Posts (Contract)', importantDate: 'Last Date: 8 Jan 2027', eligibility: 'UP State Road Transport Corp.', note: 'Biggest UP contract recruitment live right now!', url: 'https://www.bookofexams.in/jobs/' },
-      { status: 'UP Special', sector: 'UP', deadline: '2027-01-08', tag: 'UPPSC • OPEN / NOTICE', title: 'UPPSC PCS-J (Civil Judge Jr Div) 2026', vacancies: '365 Posts', importantDate: 'Extended Last Date: 8 Jan 2027', eligibility: 'Age: 22–35 yrs • Basic Pay: ₹77,840', note: 'Advt No. A-6/E-1/2026 live on uppsc.up.nic.in.', url: 'https://uppsc.up.nic.in/' },
+      { status: 'UP Special', sector: 'UP', deadline: '2027-01-02', tag: 'UPPSC • EXTENDED', title: 'UPPSC PCS-J (Civil Judge Jr Div) 2026', vacancies: '365 Posts', importantDate: 'Last Date: 2 Jan 2027 (Correction: 8 Jan)', eligibility: 'Age: 22–35 yrs • Basic Pay: ₹77,840', note: 'Advt No. A-6/E-1/2026 live on uppsc.up.nic.in.', url: 'https://uppsc.up.nic.in/' },
       { status: 'Open Form', sector: 'State', deadline: '2027-01-08', tag: 'MPPSC STATE PSC', title: 'MPPSC State Service Exam 2027', vacancies: '361 Posts', importantDate: 'Last Date: 8 Jan 2027', eligibility: 'Advt 15/2026 • State Civil Services', note: 'Important neighbouring state PSC form.', url: 'https://www.bookofexams.in/jobs/' },
       { status: 'Open Form', sector: 'Banking', deadline: '2027-01-10', tag: 'BANKING / INDIA POST', title: 'IPPB Junior Associate & Assistant Manager (Scale-I)', vacancies: '285 Posts', importantDate: 'Last Date: 10 Jan 2027', eligibility: 'India Post Payments Bank', note: 'Fresh banking opportunity closing 10 Jan.', url: 'https://www.indgovtjobs.in/2015/10/Government-Jobs.html' },
       { status: 'Open Form', sector: 'Banking', deadline: '2027-01-11', tag: 'BANKING / NABARD', title: 'NABARD Grade A (Assistant Manager) 2026', vacancies: '158 Posts', importantDate: 'Last Date: 11 Jan 2027 • Phase-1: 1 Feb 2027', eligibility: 'Age: 21–30 yrs • Basic Pay: ₹62,500', note: 'Phase-2 scheduled 14 Mar 2027.', url: 'https://www.ixambee.com/upcoming-government-exams' },
@@ -2729,30 +2660,7 @@
       });
       ['obtainedMarks', 'totalMarks', 'cgpaInput'].forEach(id => document.getElementById(id).addEventListener('input', calculatePercentage));
 
-      // Add post form
-      document.getElementById('addPostForm').addEventListener('submit', e => {
-        e.preventDefault();
-        const title = document.getElementById('postTitle').value.trim();
-        const summary = document.getElementById('postSummary').value.trim();
-        if (!title || !summary) return;
-        customPosts.unshift({
-          id: 'custom-' + Date.now(),
-          era: document.getElementById('postEra').value,
-          date: document.getElementById('postDate').value.trim() || '27 Dec 2026',
-          category: document.getElementById('postCategory').value,
-          title, summary,
-          keyFact: document.getElementById('postFact').value.trim()
-        });
-        saveStorage(); renderNews(); renderJsonExport();
-        e.target.reset(); document.getElementById('postDate').value = '27 Dec 2026';
-        showToast('New post published!'); switchTab('news');
-      });
-      document.getElementById('clearCustomPostsBtn').addEventListener('click', () => {
-        customPosts = []; saveStorage(); renderNews(); renderJsonExport(); showToast('Custom posts cleared.');
-      });
-      document.getElementById('copyJsonBtn').addEventListener('click', () => {
-        copyText(document.getElementById('jsonOutput').textContent, 'JSON copied!');
-      });
+      // Mobile Post Studio removed for clean student-only UI
     });
   </script>
   <script>
@@ -2963,7 +2871,7 @@
       <h2>Active Govt Exam Forms &amp; Upcoming Exams (Dec 2026 – Feb 2027)</h2>
       <ul>
         <li>Bank of Maharashtra Generalist Officer — Last date 31 Dec 2026</li>
-        <li>UPPSC PCS-J 2026 (365 posts) — Extended notice upto 8 Jan 2027</li>
+        <li>UPPSC PCS-J 2026 (365 posts) — Last date 2 Jan 2027 (correction 8 Jan 2027)</li>
         <li>NABARD Grade A 2026 (158 posts) — Last date 11 Jan 2027, Phase 1: 1 Feb 2027</li>
         <li>OICL (Phase 1: 25 Jan 2027) — Apply 29 Dec 2026 to 12 Jan 2027</li>
         <li>UIICL Assistant — Last date 14 Jan 2027</li>
