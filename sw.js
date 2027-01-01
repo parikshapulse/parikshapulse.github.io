@@ -1,5 +1,5 @@
 // ParikshaPulse PRO — Smooth Offline-Ready Service Worker (v1)
-const CACHE_NAME = 'parikshapulse-v10';
+const CACHE_NAME = 'parikshapulse-v11';
 const CORE_ASSETS = [
   './',
   './index.html',
